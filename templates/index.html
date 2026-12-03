@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Extractor · NLP</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <header>
+    <h1>Web Extractor</h1>
+    <p>Enter a URL to scrape the page and analyze it with NLP.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <div class="search">
+        <input id="url-input" type="text" placeholder="https://en.wikipedia.org/wiki/Google" />
+        <button id="go-btn">Analyze</button>
+      </div>
+      <div class="examples">
+        Try:
+        <a href="#" class="example">https://en.wikipedia.org/wiki/Narendra_Modi</a>
+        <a href="#" class="example">https://en.wikipedia.org/wiki/Artificial_intelligence</a>
+      </div>
+      <p id="error" class="error"></p>
+      <div id="loader" class="loader hidden">Fetching and analyzing…</div>
+    </section>
+
+    <div id="results" class="hidden">
+      <section class="card">
+        <h2 id="page-title"></h2>
+        <a id="page-url" class="url" target="_blank" rel="noopener noreferrer"></a>
+        <p id="page-desc" class="muted"></p>
+        <div id="stats" class="stats"></div>
+      </section>
+
+      <section class="card">
+        <h2>Summary</h2>
+        <ul id="summary"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Top Keywords</h2>
+        <div id="keywords" class="chips"></div>
+      </section>
+
+      <section class="card">
+        <h2>Entities</h2>
+        <div id="entities" class="entity-grid"></div>
+      </section>
+
+      <section class="card">
+        <h2>Extracted Text (preview)</h2>
+        <pre id="preview" class="preview"></pre>
+      </section>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
